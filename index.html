@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TinderBooks</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="global-navbar" class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top hidden">
+  <div class="container">
+    <a class="navbar-brand text-danger fw-bold" href="#">TinderBooks</a>
+    <div class="ms-auto d-flex gap-2">
+      <button id="btn-open-prefs" class="btn btn-outline-danger btn-sm" data-bs-toggle="offcanvas" data-bs-target="#offcanvasPreferences">
+        <i class="fa-solid fa-sliders"></i> Preferências
+      </button>
+      <button id="btn-matches" class="btn btn-outline-danger btn-sm">
+        <i class="fa-solid fa-heart-circle-check"></i> Matches
+      </button>
+      <button id="btn-favorites" class="btn btn-outline-danger btn-sm">
+        <i class="fa-solid fa-star"></i> Favoritos
+      </button>
+      <button id="btn-logout" class="btn btn-outline-secondary btn-sm">
+        <i class="fa-solid fa-right-from-bracket"></i> Sair
+      </button>
+      <button id="btn-delete-account" class="btn btn-danger btn-sm">
+        <i class="fa-solid fa-user-slash"></i> Eliminar
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-5">
+  <section id="section-apresentacao" class="vh-100 d-flex flex-column justify-content-center align-items-center">
+    <h1 class="display-4 text-danger mb-3">Bem-vindo ao TinderBooks</h1>
+    <p class="lead text-secondary mb-5">Faz swipe e encontra o teu próximo amor literário.</p>
+    <button id="start-btn" class="btn btn-lg btn-danger px-4">Começar</button>
+  </section>
+
+  <section id="section-login" class="hidden">
+    <div class="row justify-content-center">
+      <div class="col-md-5">
+        <h2 class="h3 text-center mb-4">Entrar na Conta</h2>
+        <input id="login-user" class="form-control mb-3" placeholder="Utilizador">
+        <input id="login-pass" type="password" class="form-control mb-3" placeholder="Palavra-passe">
+        <div class="d-grid mb-2">
+          <button id="btn-login" type="button" class="btn btn-danger">Entrar</button>
+        </div>
+        <p class="text-center small">
+          Ainda não tens conta?
+          <button id="btn-open-register-modal" class="btn btn-link p-0" data-bs-toggle="modal" data-bs-target="#recuperarModal">
+            Regista-te aqui
+          </button>
+        </p>
+        <p id="login-msg" class="text-danger text-center mt-2"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal fade" id="recuperarModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-3 shadow-sm">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Criar Conta</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input id="recover-user" class="form-control mb-3" placeholder="Utilizador">
+          <input id="recover-pass" type="password" class="form-control mb-3" placeholder="Palavra-passe">
+          <div class="d-grid">
+            <button id="btn-register" class="btn btn-danger">Registar</button>
+          </div>
+          <p id="register-msg" class="text-danger text-center mt-2"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="section-questionario" class="hidden">
+    <h2 class="h4 text-center mb-3">Os Teus Géneros</h2>
+    <div id="genero-boxes-inline" class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+      <label class="btn btn-outline-danger mb-2"><input type="checkbox" name="genero" value="romance"> Romance</label>
+      <label class="btn btn-outline-danger mb-2"><input type="checkbox" name="genero" value="fantasia"> Fantasia</label>
+      <label class="btn btn-outline-danger mb-2"><input type="checkbox" name="genero" value="thriller"> Thriller</label>
+      <label class="btn btn-outline-danger mb-2"><input type="checkbox" name="genero" value="ficcao"> Ficção</label>
+    </div>
+    <div class="text-center">
+      <button id="btn-save-questionario" class="btn btn-danger">Confirmar</button>
+    </div>
+  </section>
+
+  <section id="section-app" class="hidden text-center">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div id="book-card" class="card shadow-sm mb-4">
+        <img id="book-img" class="card-img-top" alt="Capa do Livro">
+        <div class="card-body">
+          <div id="book-title" class="card-title fw-semibold"></div>
+          <button id="book-link" class="btn btn-outline-danger mb-3">
+            Ver sinopse
+          </button>
+          <div class="d-flex justify-content-around">
+            <button id="btn-pass" class="btn btn-lg btn-danger">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            <button id="btn-like" class="btn btn-lg btn-success">
+              <i class="fa-solid fa-heart"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="sinopse-container" class="hidden shadow-sm p-3 mb-4 bg-white rounded">
+        <p id="book-desc" class="small text-secondary mb-0"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section id="section-favoritos" class="hidden">
+    <h2 class="h4 text-center mb-4">Os Meus Favoritos</h2>
+    <div id="favoritos-grid" class="favoritos-grid mb-4"></div>
+    <div class="text-center"><button id="btn-back-fav" class="btn btn-outline-danger">Voltar</button></div>
+  </section>
+
+  <section id="section-matches" class="hidden">
+    <h2 class="h4 text-center mb-4">Os Meus Matches</h2>
+    <div id="matches-container" class="favoritos-grid mb-4"></div>
+    <div class="text-center"><button id="btn-back-match" class="btn btn-outline-danger">Voltar</button></div>
+  </section>
+</main>
+
+<div class="offcanvas offcanvas-start" id="offcanvasPreferences" tabindex="-1">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Preferências</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div id="genero-boxes-offcanvas" class="d-flex flex-wrap gap-2">
+      <input type="checkbox" class="btn-check" id="chk-romance" name="genero" value="romance" autocomplete="off"><label class="btn btn-outline-danger" for="chk-romance">Romance</label>
+      <input type="checkbox" class="btn-check" id="chk-fantasia" name="genero" value="fantasia" autocomplete="off"><label class="btn btn-outline-danger" for="chk-fantasia">Fantasia</label>
+      <input type="checkbox" class="btn-check" id="chk-thriller" name="genero" value="thriller" autocomplete="off"><label class="btn btn-outline-danger" for="chk-thriller">Thriller</label>
+      <input type="checkbox" class="btn-check" id="chk-ficcao" name="genero" value="ficcao" autocomplete="off"><label class="btn btn-outline-danger" for="chk-ficcao">Ficção</label>
+    </div>
+    <button id="btn-save-prefs-offcanvas" class="btn btn-danger w-100 mt-3">Guardar</button>
+  </div>
+</div>
+
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index:11">
+  <div id="match-toast" class="toast align-items-center text-white bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div id="match-toast-body" class="toast-body"></div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
